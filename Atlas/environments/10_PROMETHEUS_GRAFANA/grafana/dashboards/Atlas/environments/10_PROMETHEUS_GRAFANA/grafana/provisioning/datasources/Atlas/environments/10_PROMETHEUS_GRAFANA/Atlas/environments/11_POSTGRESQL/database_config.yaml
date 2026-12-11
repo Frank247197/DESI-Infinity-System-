@@ -1,0 +1,7 @@
+ai: Atlas
+version: "v6.2.0"
+host: localhost
+port: 5432
+dbname: atlas_db
+user_env: POSTGRES_USER
+password_env: POSTGRES_PASSWORD
