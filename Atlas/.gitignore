@@ -1,0 +1,11 @@
+.env
+*.secret
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+atlas_workspace/logs/*
+atlas_workspace/cache/*
+!atlas_workspace/logs/.gitkeep
+!atlas_workspace/cache/.gitkeep
