@@ -1,0 +1,7 @@
+ai: Atlas
+version: "v6.2.0"
+mode: research_and_simulation
+safety:
+  allow_production_code_mutation: false
+  allow_physical_control: false
+  allow_unapproved_clinical_decisions: false
