@@ -1,0 +1,4 @@
+ai: Atlas
+version: "v6.2.0"
+realm: atlas_realm
+client_id: atlas_api_client
