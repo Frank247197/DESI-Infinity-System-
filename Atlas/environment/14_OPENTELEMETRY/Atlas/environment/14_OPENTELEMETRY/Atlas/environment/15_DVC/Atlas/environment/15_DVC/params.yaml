@@ -1,0 +1,4 @@
+ai: Atlas
+version: "v6.2.0"
+seed: 42
+batch_size: 10
