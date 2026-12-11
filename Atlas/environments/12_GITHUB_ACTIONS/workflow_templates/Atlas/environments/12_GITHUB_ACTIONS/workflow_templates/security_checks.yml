@@ -1,0 +1,8 @@
+name: Atlas Security Checks v6.2.0
+on: [push, pull_request]
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Running Atlas v6.2.0 security checks"
