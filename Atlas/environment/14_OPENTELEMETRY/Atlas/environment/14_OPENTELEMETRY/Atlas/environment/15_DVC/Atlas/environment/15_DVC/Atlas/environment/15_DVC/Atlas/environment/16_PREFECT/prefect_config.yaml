@@ -1,0 +1,4 @@
+ai: Atlas
+version: "v6.2.0"
+api_url: http://127.0.0.1:4200/api
+work_pool: atlas-local-pool
