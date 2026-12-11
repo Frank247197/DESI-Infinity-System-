@@ -1,0 +1,42 @@
+package com.atlas.ai.ui.chat
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.atlas.ai.data.AtlasRetrofitInstance
+import com.atlas.ai.data.QueryRequest
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+
+data class ChatMessage(val text: String, val isUser: Boolean)
+
+class AtlasChatViewModel : ViewModel() {
+    private val _messages = MutableStateFlow<List<ChatMessage>>(
+        listOf(ChatMessage("Hello. I am ATLAS. How can I assist you today?", false))
+    )
+    val messages: StateFlow<List<ChatMessage>> = _messages
+
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading: StateFlow<Boolean> = _isLoading
+
+    fun sendMessage(text: String) {
+        // Add user message to UI
+        _messages.value = _messages.value + ChatMessage(text, true)
+        _isLoading.value = true
+
+        viewModelScope.launch {
+            try {
+                // Call the Python FastAPI backend
+                val response = AtlasRetrofitInstance.api.sendQuery(
+                    QueryRequest(user_id = "Franklin", query_text = text, target_domain = "general")
+                )
+                // Add AI response to UI
+                _messages.value = _messages.value + ChatMessage(response.response, false)
+            } catch (e: Exception) {
+                _messages.value = _messages.value + ChatMessage("Connection Error: ${e.message}", false)
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
+}
