@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  # 1. The Core ATLAS API (FastAPI + Python)
+  api:
+    build: .
+    container_name: atlas_api
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://atlas_user:atlas_password@db:5432/atlas_db
+      - REDIS_URL=redis://redis:6379/0
+      - ATLAS_VERSION=6.2.0
+    depends_on:
+      - db
+      - redis
+    networks:
+      - atlas_network
+
+  # 2. The Knowledge Graph & Patient Record Vault (PostgreSQL)
+  db:
+    image: postgres:15-alpine
+    container_name: atlas_db
+    restart: always
+    environment:
+      - POSTGRES_USER=atlas_user
+      - POSTGRES_PASSWORD=atlas_password
+      - POSTGRES_DB=atlas_db
+    volumes:
+      - atlas_db_data:/var/lib/postgresql/data
+    networks:
+      - atlas_network
+
+  # 3. High-Speed Caching & Task Queue (Redis)
+  redis:
+    image: redis:7-alpine
+    container_name: atlas_redis
+    restart: always
+    networks:
+      - atlas_network
+
+  # 4. Monitoring System (Prometheus & Grafana) - Activated via --profile
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: atlas_prometheus
+    profiles: ["monitoring"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    networks:
+      - atlas_network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: atlas_grafana
+    profiles: ["monitoring"]
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    networks:
+      - atlas_network
+
+# Define the internal secure network so the DB cannot be accessed from outside
+networks:
+  atlas_network:
+    driver: bridge
+
+# Persistent storage for the database so patient data is never lost
+volumes:
+  atlas_db_data:
