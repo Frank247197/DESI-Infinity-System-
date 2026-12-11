@@ -1,0 +1,9 @@
+{
+  "ai": "Atlas",
+  "version": "v6.2.0",
+  "permissions": {
+    "admin": ["read", "write", "configure"],
+    "researcher": ["read", "write"],
+    "viewer": ["read"]
+  }
+}
