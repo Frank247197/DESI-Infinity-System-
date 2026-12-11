@@ -1,0 +1,8 @@
+name: Atlas Docker Build
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t atlas:v6.2.0 .
