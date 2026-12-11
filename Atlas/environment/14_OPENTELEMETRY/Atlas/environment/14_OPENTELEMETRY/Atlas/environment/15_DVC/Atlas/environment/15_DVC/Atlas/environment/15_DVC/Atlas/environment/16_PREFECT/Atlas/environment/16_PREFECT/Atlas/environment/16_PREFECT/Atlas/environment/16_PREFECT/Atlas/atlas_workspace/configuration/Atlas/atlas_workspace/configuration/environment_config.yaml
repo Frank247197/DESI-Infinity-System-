@@ -1,0 +1,8 @@
+ai: Atlas
+version: "v6.2.0"
+workspace_root: Atlas/atlas_workspace
+evidence_tiers:
+  - verified
+  - clinical
+  - experimental
+  - speculative
