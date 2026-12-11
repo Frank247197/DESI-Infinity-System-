@@ -1,0 +1,8 @@
+ai: Atlas
+version: "v6.2.0"
+level: INFO
+dirs:
+  system: Atlas/atlas_workspace/logs/system_logs
+  error: Atlas/atlas_workspace/logs/error_logs
+  audit: Atlas/atlas_workspace/logs/audit_logs
+  recovery: Atlas/atlas_workspace/logs/recovery_logs
