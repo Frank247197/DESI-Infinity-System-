@@ -1,0 +1,5 @@
+stages:
+  prepare:
+    cmd: python Atlas/scripts/validate_configuration.py
+    deps:
+      - Atlas/atlas_workspace/configuration/atlas_config.yaml
