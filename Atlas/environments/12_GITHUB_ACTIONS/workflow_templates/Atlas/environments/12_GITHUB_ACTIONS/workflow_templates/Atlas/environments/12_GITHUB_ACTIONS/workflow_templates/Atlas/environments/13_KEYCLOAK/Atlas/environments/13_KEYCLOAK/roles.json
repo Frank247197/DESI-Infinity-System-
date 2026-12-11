@@ -1,0 +1,5 @@
+{
+  "ai": "Atlas",
+  "version": "v6.2.0",
+  "roles": ["admin", "researcher", "viewer"]
+}
