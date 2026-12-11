@@ -1,0 +1,4 @@
+ai: Atlas
+version: "v6.2.0"
+service_name: atlas-service
+endpoint: http://localhost:4318
