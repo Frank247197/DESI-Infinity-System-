@@ -1,0 +1,4 @@
+ai: Atlas
+version: "v6.2.0"
+dataset_root: Atlas/atlas_workspace/knowledge
+verified_only_for_release: true
