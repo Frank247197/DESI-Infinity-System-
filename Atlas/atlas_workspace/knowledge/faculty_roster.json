@@ -1,0 +1,18 @@
+{
+  "ai": "Atlas",
+  "version": "v6.2.0",
+  "professors": [
+    {
+      "id": 1,
+      "name": "Dr. Elena Martinez",
+      "specialty": "Medicine",
+      "portrait": "assets/faculty/01_dr_elena_martinez.png"
+    },
+    {
+      "id": 2,
+      "name": "Prof. James Wilson",
+      "specialty": "Biology",
+      "portrait": "assets/faculty/02_prof_james_wilson.png"
+    }
+  ]
+}
