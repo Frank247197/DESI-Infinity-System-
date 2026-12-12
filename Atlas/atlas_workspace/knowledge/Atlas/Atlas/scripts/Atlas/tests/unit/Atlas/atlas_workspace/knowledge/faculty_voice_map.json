@@ -1,0 +1,9 @@
+{
+  "ai": "Atlas",
+  "version": "v6.2.0",
+  "default_engine": "edge-tts",
+  "voices": {
+    "1": {"voice_id": "en-US-AvaNeural", "style": "calm_clear"},
+    "2": {"voice_id": "en-US-AndrewNeural", "style": "academic_steady"}
+  }
+}
