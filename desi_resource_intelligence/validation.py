@@ -1,4 +1,8 @@
+from .errors import ValidationError
+
 def validate_http_url(url: str) -> bool:
-    return isinstance(url, str) and (
-        url.startswith("http://") or url.startswith("https://")
-    )
+    if not isinstance(url, str):
+        raise ValidationError("URL must be a string.")
+    if not url.strip():
+        raise ValidationError("URL cannot be empty.")
+    return url.startswith("http://") or url.startswith("https://")
